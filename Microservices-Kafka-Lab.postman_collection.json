@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "Microservices Kafka Lab (Order/Inventory/Billing + Gateway)",
+    "_postman_id": "c6c7a8d4-9a3a-4b6b-9a2a-1e1b3c6f9a10",
+    "description": "Requests for IT22174826 Kafka event-driven microservices lab.\n- Direct call to Order Service\n- Call via API Gateway (if enabled)\n\nTip: You can change the ports in collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST Order (Direct -> Order Service)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"ORD-1001\",\n  \"item\": \"Laptop\",\n  \"quantity\": 1\n}"
+        },
+        "url": {
+          "raw": "{{orderBaseUrl}}/orders",
+          "host": ["{{orderBaseUrl}}"],
+          "path": ["orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Order (Via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"ORD-2001\",\n  \"item\": \"Mouse\",\n  \"quantity\": 2\n}"
+        },
+        "url": {
+          "raw": "{{gatewayBaseUrl}}/orders",
+          "host": ["{{gatewayBaseUrl}}"],
+          "path": ["orders"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": []
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status code is 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "orderBaseUrl", "value": "http://localhost:8081" },
+    { "key": "gatewayBaseUrl", "value": "http://localhost:8089" }
+  ]
+}
